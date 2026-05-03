@@ -1,0 +1,610 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de Stage 1ère année - BTS SIO</title>
+    <!-- Fonts du Portfolio -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Fira+Code:wght@300;400;600&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="rapport_stage.css">
+    <style>
+        /* Écran de chargement - Style Édit l Premium */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #F7F8FA;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        #loading-screen.fade-out {
+            opacity: 0;
+            transform: scale(1.02);
+            pointer-events: none;
+        }
+
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .loader-ring {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 3px solid #EEF1F6;
+            border-top-color: #0D9488;
+            animation: loader-spin 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .loader-brand {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.5rem;
+            color: #1B2A3D;
+            letter-spacing: -0.01em;
+            opacity: 0;
+            animation: loader-fade-in 0.6s ease 0.2s forwards;
+        }
+
+        .loader-subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            color: #8B99A8;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+            opacity: 0;
+            animation: loader-fade-in 0.6s ease 0.4s forwards;
+        }
+
+        .loader-dots {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .loader-dots span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0D9488;
+            animation: loader-bounce 1.2s ease-in-out infinite;
+        }
+
+        .loader-dots span:nth-child(2) { animation-delay: 0.15s; }
+        .loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes loader-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes loader-fade-in {
+            to { opacity: 1; }
+        }
+
+        @keyframes loader-bounce {
+            0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+            40% { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="ambient-glow glow-1"></div>
+    <!-- Écran de chargement -->
+    <div id="loading-screen">
+        <div class="loader-container">
+            <div class="loader-ring"></div>
+            <div class="loader-brand">Rapport de Stage</div>
+            <div class="loader-subtitle">BTS SIO — 1ère année</div>
+            <div class="loader-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barre de progression de lecture -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Panneaux latéraux droite - Style marque-pages -->
+    <aside class="bookmarks-container">
+        <!-- Menu sélection du rapport -->
+        <div class="bookmark-panel" id="yearPanel">
+            <button class="bookmark-tab" id="yearToggle" aria-label="Ouvrir le menu de sélection">
+                <span class="tab-icon">📄</span>
+                <span class="tab-label">Rapports</span>
+            </button>
+            <div class="bookmark-content">
+                <h3>📚 Rapports de Stage</h3>
+                <nav class="year-selector">
+                    <a href="rapport_stage_1a.html" class="year-link active" data-year="1">
+                        <span class="year-icon">1️⃣</span>
+                        <span class="year-text">1ère année</span>
+                    </a>
+                    <a href="rapport_stage.html" class="year-link" data-year="2">
+                        <span class="year-icon">2️⃣</span>
+                        <span class="year-text">2e année</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Panneau de personnalisation -->
+        <div class="bookmark-panel" id="customPanel">
+            <button class="bookmark-tab" id="panelToggle" aria-label="Ouvrir les options de personnalisation">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-label">Personnalisation</span>
+            </button>
+            <div class="bookmark-content">
+                <h3>🎨 Personnalisation</h3>
+                
+                <!-- Sélecteur de thème -->
+                <div class="control-group">
+                    <label for="themeSelector">Thème :</label>
+                    <select id="themeSelector">
+                        <option value="light">Clair</option>
+                        <option value="dark">Sombre</option>
+                        <option value="academic">Scolaire</option>
+                    </select>
+                </div>
+
+                <!-- Sélecteur de police -->
+                <div class="control-group">
+                    <label for="fontSelector">Police :</label>
+                    <select id="fontSelector">
+                        <option value="DM Sans" selected>DM Sans (défaut)</option>
+                        <option value="Inter">Inter</option>
+                        <option value="Poppins">Poppins</option>
+                        <option value="Lora">Lora (serif)</option>
+                        <option value="Georgia">Georgia (serif)</option>
+                    </select>
+                </div>
+
+                <!-- Réinitialiser -->
+                <div class="control-group">
+                    <button id="resetStyles" class="control-btn secondary">↺ Réinitialiser</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- En-tête -->
+    <header class="main-header">
+        <a href="../index.php?page=experience" class="back-portfolio" aria-label="Retour aux expériences">
+            <span class="back-icon">←</span>
+            <span class="back-text">Portfolio</span>
+        </a>
+        <div class="container">
+            <h1>Rapport de Stage</h1>
+            <p class="subtitle">BTS Services Informatiques aux Organisations — 1ère année</p>
+            <p class="student-info">Swann PHIBEL - Session 2024/2025</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#intro" class="nav-link">Introduction</a></li>
+                <li><a href="#entreprise" class="nav-link">Entreprise</a></li>
+                <li><a href="#missions" class="nav-link">Missions</a></li>
+                <li><a href="#technologies" class="nav-link">Technologies</a></li>
+                <li><a href="#bilan" class="nav-link">Bilan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="main-content" id="mainContent">
+        <div class="container">
+            <!-- Page de garde -->
+            <section class="cover-page fade-in" id="cover">
+                <div class="cover-content">
+                    <div class="logo-placeholder">🎓</div>
+                    <h2>Rapport de Stage - 1ère année</h2>
+                    <h3>BTS Services Informatiques aux Organisations</h3>
+                    <p class="cover-subtitle">Option SLAM - Solutions Logicielles et Applications Métiers</p>
+                    <hr class="decorative-line">
+                    <p class="cover-details">
+                        <strong>Étudiant :</strong> Swann PHIBEL<br>
+                        <strong>Entreprise :</strong> DGAC SIR Guadeloupe<br>
+                        <strong>Période :</strong> Du 12/05/2025 au 21/06/2025<br>
+                        <strong>Tuteur :</strong> Mr Frank Guimese<br>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Sommaire -->
+            <section class="table-of-contents fade-in" id="sommaire">
+                <h2>📑 Sommaire</h2>
+                <nav aria-label="Sommaire du rapport">
+                    <ol class="toc-list">
+                        <li><a href="#intro">Introduction</a></li>
+                        <li><a href="#entreprise">Présentation de l'entreprise</a></li>
+                        <li><a href="#contexte">Contexte et objectifs du stage</a></li>
+                        <li><a href="#missions">Missions réalisées</a></li>
+                        <li><a href="#difficultes">Difficultés rencontrées</a></li>
+                        <li><a href="#technologies">Technologies utilisées</a></li>
+                        <li><a href="#bilan">Bilan personnel</a></li>
+                        <li><a href="#conclusion">Conclusion</a></li>
+                    </ol>
+                </nav>
+            </section>
+
+            <!-- Introduction -->
+            <article class="content-section fade-in" id="intro">
+                <h2>💡 Introduction</h2>
+                <div class="slide-content">
+                    <div class="icon-large">🎯</div>
+                    <h3>Stage BTS SIO - 1ère année - Option SLAM</h3>
+                    <div class="key-points">
+                        <div class="point-card">
+                            <span class="point-icon">🏢</span>
+                            <h4>Entreprise</h4>
+                            <p>DGAC SIR Guadeloupe</p>
+                        </div>
+                        <div class="point-card">
+                            <span class="point-icon">📅</span>
+                            <h4>Période</h4>
+                            <p>12/05/2025 - 21/06/2025</p>
+                        </div>
+                        <div class="point-card">
+                            <span class="point-icon">⏱️</span>
+                            <h4>Durée</h4>
+                            <p>6 semaines</p>
+                        </div>
+                        <div class="point-card">
+                            <span class="point-icon">🎓</span>
+                            <h4>Objectif</h4>
+                            <p>Développement d'un chatbot IA</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Présentation de l'entreprise -->
+            <article class="content-section fade-in" id="entreprise">
+                <h2>🏢 DGAC SIR Guadeloupe</h2>
+                
+                <div class="slide-content">
+                    <h3>Direction Générale de l'Aviation Civile — Service Informatique Régional</h3>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">✈️</div>
+                            <div class="stat-value">DGAC</div>
+                            <div class="stat-label">Aviation Civile</div>
+                            <p class="stat-detail">Direction Générale de l'Aviation Civile</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💻</div>
+                            <div class="stat-value">SIR</div>
+                            <div class="stat-label">Service Informatique</div>
+                            <p class="stat-detail">Service Informatique Régional</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌴</div>
+                            <div class="stat-value">971</div>
+                            <div class="stat-label">Guadeloupe</div>
+                            <p class="stat-detail">Implantation régionale Antilles</p>
+                        </div>
+                    </div>
+
+                    <h3>2.1 Présentation générale</h3>
+                    <p>
+                        La <strong>Direction Générale de l'Aviation Civile (DGAC)</strong> est l'administration française 
+                        qui regroupe l'ensemble des services de l'État chargés de réglementer et de superviser la sécurité 
+                        aérienne, le transport aérien et les activités de l'aviation civile en général.
+                    </p>
+                    <p>
+                        Le <strong>Service Informatique Régional (SIR)</strong> de la DGAC en Guadeloupe est responsable 
+                        de la gestion, la maintenance et le développement des systèmes informatiques utilisés par les 
+                        différents services de l'aviation civile dans la région Antilles-Guyane. Il assure le bon 
+                        fonctionnement des infrastructures numériques essentielles à la sécurité aérienne.
+                    </p>
+
+                    <h3>2.2 Missions du SIR</h3>
+                    <div class="mission-cards">
+                        <div class="card">
+                            <div class="card-icon">🔧</div>
+                            <h4>Maintenance informatique</h4>
+                            <p>Gestion du parc informatique et assistance aux utilisateurs des services de l'aviation civile</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">🌐</div>
+                            <h4>Infrastructure réseau</h4>
+                            <p>Administration des réseaux et systèmes de communication internes</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">🔒</div>
+                            <h4>Sécurité des SI</h4>
+                            <p>Protection des systèmes d'information critiques pour la sécurité aérienne</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">💡</div>
+                            <h4>Support & Innovation</h4>
+                            <p>Accompagnement des collaborateurs et mise en œuvre de solutions innovantes</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Contexte et objectifs -->
+            <article class="content-section fade-in" id="contexte">
+                <h2>3. Contexte et objectifs du stage</h2>
+                
+                <h3>3.1 Contexte du stage</h3>
+                <p>
+                    Mon stage s'est inscrit dans une démarche d'amélioration du support informatique interne 
+                    de la DGAC SIR Guadeloupe. Les collaborateurs de l'aviation civile rencontrent régulièrement 
+                    des problèmes informatiques variés qui nécessitent une prise en charge rapide et efficace. 
+                    L'idée était de développer un outil intelligent capable de fournir une première aide 
+                    automatisée avant l'intervention d'un technicien.
+                </p>
+                <p>
+                    J'ai été intégré au service informatique sous la supervision de mon tuteur, Mr Frank Guimese, 
+                    qui m'a accompagné tout au long de ce projet, notamment pour la configuration de mon 
+                    environnement de travail et la définition du périmètre fonctionnel du chatbot.
+                </p>
+
+                <h3>3.2 Objectifs du stage</h3>
+                <p>Les objectifs fixés pour ce stage étaient les suivants :</p>
+                <ul>
+                    <li>Configurer un poste de travail professionnel dans un environnement sécurisé</li>
+                    <li>Développer un chatbot en Python capable d'assister les collaborateurs</li>
+                    <li>Implémenter une base de connaissances des problèmes informatiques courants</li>
+                    <li>Intégrer des capacités d'intelligence artificielle pour la compréhension des demandes</li>
+                    <li>Proposer des solutions adaptées aux problèmes rencontrés par les utilisateurs</li>
+                    <li>Acquérir de l'autonomie dans un environnement professionnel structuré</li>
+                </ul>
+            </article>
+
+            <!-- Missions réalisées -->
+            <article class="content-section fade-in" id="missions">
+                <h2>4. Missions réalisées</h2>
+                <p>
+                    Durant mon stage à la DGAC SIR Guadeloupe, j'ai travaillé en étroite collaboration avec 
+                    mon tuteur Mr Frank Guimese sur deux phases principales : la mise en place de mon environnement 
+                    de travail et le développement du chatbot d'assistance informatique.
+                </p>
+
+                <div class="mission-cards">
+                    <div class="card">
+                        <div class="card-icon">⚙️</div>
+                        <h3>Mission 1 : Configuration du poste de travail</h3>
+                        <p>
+                            La première étape a consisté à configurer mon poste de travail dans l'environnement 
+                            sécurisé de la DGAC. Avec l'aide de mon tuteur Mr Frank Guimese, nous avons installé 
+                            et configuré l'ensemble des outils nécessaires au développement du projet.
+                        </p>
+                        <h4>Tâches réalisées :</h4>
+                        <ul>
+                            <li><strong>Installation de Python :</strong> Mise en place de l'environnement Python avec les bibliothèques nécessaires (NLTK, spaCy, etc.)</li>
+                            <li><strong>Configuration de l'IDE :</strong> Installation et paramétrage de l'environnement de développement</li>
+                            <li><strong>Accès réseau :</strong> Configuration des accès réseau conformément aux politiques de sécurité de la DGAC</li>
+                            <li><strong>Environnement virtuel :</strong> Création d'un environnement Python isolé pour le projet</li>
+                        </ul>
+                        <span class="card-tag">Semaine 1</span>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h3>Mission 2 : Développement du chatbot d'assistance informatique</h3>
+                        <p>
+                            La mission principale consistait à développer un chatbot en Python capable de résoudre 
+                            les problèmes informatiques courants rencontrés par les collaborateurs de la DGAC. 
+                            Ce chatbot devait être capable de comprendre les demandes en langage naturel et de 
+                            proposer des solutions adaptées.
+                        </p>
+                        <h4>Fonctionnalités développées :</h4>
+                        <ul>
+                            <li><strong>Traitement du langage naturel :</strong> Analyse et compréhension des requêtes des utilisateurs en français</li>
+                            <li><strong>Base de connaissances :</strong> Constitution d'une base de données des problèmes informatiques fréquents et leurs solutions</li>
+                            <li><strong>Système de diagnostic :</strong> Algorithme de questions/réponses guidant l'utilisateur vers la résolution de son problème</li>
+                            <li><strong>Interface conversationnelle :</strong> Interface intuitive permettant un échange naturel avec le chatbot</li>
+                            <li><strong>Catégorisation des problèmes :</strong> Classification automatique des incidents (réseau, logiciel, matériel, accès)</li>
+                            <li><strong>Escalade intelligente :</strong> Redirection vers un technicien humain lorsque le chatbot ne peut pas résoudre le problème</li>
+                        </ul>
+                        <h4>Technologies utilisées :</h4>
+                        <p>
+                            Python, bibliothèques NLP (traitement du langage naturel), JSON pour la base de connaissances
+                        </p>
+                        <span class="card-tag">Semaines 2-6</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Difficultés rencontrées -->
+            <article class="content-section fade-in" id="difficultes">
+                <h2>5. Difficultés rencontrées</h2>
+                
+                <h3>5.1 Défis techniques</h3>
+                <p>
+                    La principale difficulté rencontrée a été la prise en main du traitement du langage naturel (NLP). 
+                    Comprendre comment une machine peut interpréter le langage humain, avec toutes ses nuances, 
+                    ses fautes de frappe et ses formulations variées, a représenté un défi important.
+                </p>
+                <p>
+                    L'environnement sécurisé de la DGAC a également posé certaines contraintes techniques, 
+                    notamment en termes d'accès aux ressources en ligne et d'installation de certaines 
+                    bibliothèques Python. Il a fallu trouver des solutions compatibles avec les politiques 
+                    de sécurité en vigueur.
+                </p>
+                <p>
+                    La constitution de la base de connaissances a nécessité un travail de recherche et de 
+                    documentation important pour recenser les problèmes informatiques les plus fréquents 
+                    et leurs solutions, en collaboration avec les différents services.
+                </p>
+
+                <h3>5.2 Solutions apportées</h3>
+                <p>
+                    Pour surmonter ces difficultés, j'ai adopté une approche progressive. J'ai commencé par 
+                    étudier les fondamentaux du NLP à travers des tutoriels et de la documentation, puis j'ai 
+                    implémenté des fonctionnalités de plus en plus complexes de manière itérative.
+                </p>
+                <p>
+                    Mon tuteur Mr Frank Guimese m'a apporté un soutien précieux en m'aidant à naviguer dans 
+                    les contraintes de l'environnement sécurisé et en validant les choix techniques que je 
+                    proposais. Sa connaissance approfondie de l'infrastructure informatique de la DGAC a été 
+                    un atout majeur pour constituer une base de connaissances pertinente.
+                </p>
+            </article>
+
+            <!-- Technologies utilisées -->
+            <article class="content-section fade-in" id="technologies">
+                <h2>6. Technologies utilisées</h2>
+                <p>
+                    Ce projet m'a permis de travailler avec des technologies orientées intelligence artificielle 
+                    et traitement du langage naturel. Voici les principales technologies et outils utilisés :
+                </p>
+
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>Langage principal</h4>
+                        <ul>
+                            <li>Python</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>Bibliothèques IA/NLP</h4>
+                        <ul>
+                            <li>NLTK</li>
+                            <li>Bibliothèques NLP</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>Données</h4>
+                        <ul>
+                            <li>JSON</li>
+                            <li>Base de connaissances</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>Outils</h4>
+                        <ul>
+                            <li>IDE Python</li>
+                            <li>Git</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bilan personnel -->
+            <article class="content-section fade-in" id="bilan">
+                <h2>7. Bilan personnel</h2>
+                
+                <h3>7.1 Compétences acquises</h3>
+                <p>
+                    Ce premier stage m'a permis de découvrir le monde professionnel dans un environnement 
+                    structuré et exigeant. J'ai acquis des compétences solides en programmation Python et 
+                    découvert le domaine passionnant de l'intelligence artificielle appliquée au traitement 
+                    du langage naturel.
+                </p>
+                <p>
+                    La configuration d'un poste de travail dans un environnement sécurisé m'a sensibilisé 
+                    aux enjeux de la cybersécurité et aux bonnes pratiques en matière de gestion des accès 
+                    et des données. J'ai également développé ma capacité à analyser un besoin utilisateur 
+                    et à proposer une solution technique adaptée.
+                </p>
+
+                <h3>7.2 Apport professionnel</h3>
+                <p>
+                    Travailler au sein de la DGAC m'a apporté une vision concrète du fonctionnement d'un 
+                    service informatique dans une administration publique. J'ai compris l'importance de la 
+                    rigueur, de la documentation et du respect des procédures dans un environnement où les 
+                    systèmes informatiques sont critiques pour la sécurité aérienne.
+                </p>
+                <p>
+                    La relation avec mon tuteur Mr Frank Guimese m'a appris l'importance du mentorat et de 
+                    la transmission de connaissances. Son accompagnement bienveillant et exigeant m'a permis 
+                    de progresser rapidement tout en développant ma confiance professionnelle.
+                </p>
+
+                <div class="highlight-box">
+                    <h4>💡 Points forts du stage</h4>
+                    <ul>
+                        <li>Découverte de l'IA et du traitement du langage naturel</li>
+                        <li>Travail dans un environnement professionnel sécurisé</li>
+                        <li>Encadrement de qualité par un tuteur expérimenté</li>
+                        <li>Projet concret répondant à un besoin réel</li>
+                        <li>Développement de l'autonomie et de la rigueur</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Conclusion -->
+            <article class="content-section fade-in" id="conclusion">
+                <h2>8. Conclusion</h2>
+                <p>
+                    Ce stage de six semaines au sein de la DGAC SIR Guadeloupe a été une expérience 
+                    fondatrice pour mon parcours en BTS SIO. Il m'a permis de réaliser mon premier projet 
+                    professionnel concret et de découvrir les réalités du métier d'informaticien dans un 
+                    environnement exigeant.
+                </p>
+                <p>
+                    Le développement du chatbot d'assistance informatique en Python m'a confronté à des 
+                    problématiques techniques stimulantes et m'a fait découvrir le potentiel de l'intelligence 
+                    artificielle au service du support informatique. Ce projet a renforcé mon intérêt pour 
+                    le développement logiciel et m'a donné envie d'explorer davantage les technologies d'IA.
+                </p>
+                <p>
+                    Cette première expérience professionnelle m'a conforté dans mon choix d'orientation vers 
+                    l'informatique et m'a donné les bases nécessaires pour aborder ma deuxième année de BTS SIO 
+                    avec confiance et ambition.
+                </p>
+                <p>
+                    Je tiens à remercier chaleureusement mon tuteur Mr Frank Guimese pour son accompagnement 
+                    exemplaire, sa patience et la confiance qu'il m'a accordée. Je remercie également l'ensemble 
+                    de l'équipe du SIR pour leur accueil chaleureux et leur disponibilité.
+                </p>
+            </article>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>Rapport de Stage BTS SIO - Session 2024/2025</p>
+            <p>Swann PHIBEL - DGAC SIR Guadeloupe</p>
+            <p class="footer-note">Document réalisé avec HTML, CSS et JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- MVC Architecture -->
+    <script src="models/PreferencesModel.js"></script>
+    <script src="views/AnimationView.js"></script>
+    <script src="views/GalleryView.js"></script>
+    <script src="views/UIComponentsView.js"></script>
+    <script src="controllers/ThemeController.js"></script>
+    <script src="controllers/NavigationController.js"></script>
+    <script src="controllers/AppController.js"></script>
+    <script>
+        // Gestion de l'écran de chargement
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            
+            setTimeout(function() {
+                loadingScreen.classList.add('fade-out');
+                
+                setTimeout(function() {
+                    loadingScreen.remove();
+                }, 500);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

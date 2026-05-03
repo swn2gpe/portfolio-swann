@@ -1,0 +1,238 @@
+﻿/* Styles globaux */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9; /* Fond clair comme dans le thÃ¨me principal */
+    color: #333;
+}
+
+/* Barre de navigation */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    background-color: #1a75ff; /* Bleu primaire du thÃ¨me principal */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Conteneur du logo */
+.logo-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* Logo Globe */
+.logo {
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: rotate(15deg); /* Effet de rotation comme dans le thÃ¨me principal */
+}
+
+/* Navigation */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar .nav-links li {
+    display: inline;
+}
+
+.navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 8px 0;
+}
+
+.navbar .nav-links a:hover {
+    color: #FFCC00; /* Jaune d'accentuation du thÃ¨me principal */
+}
+
+.navbar .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #FFCC00; /* Jaune pour l'effet de surlignement */
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Section Hero (Accueil) */
+.hero {
+    background: linear-gradient(135deg, #0066cc, #1a75ff); /* DÃ©gradÃ© du thÃ¨me principal */
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    margin-bottom: 40px;
+    min-height: 200px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Conteneur des articles */
+.articles-cotainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Style des box d'articles */
+.articles-box {
+    background-color: white;
+    border-radius: 15px; /* Coins arrondis comme dans le thÃ¨me principal */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); /* Ombre comme dans le thÃ¨me principal */
+    overflow: hidden;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+}
+
+.articles-box:hover {
+    transform: translateY(-10px); /* Effet de survol plus prononcÃ© comme dans le thÃ¨me principal */
+    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.2);
+    border-color: #FFCC00; /* Bordure jaune au survol comme dans le thÃ¨me principal */
+}
+
+/* Images des articles */
+.articles-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Titre des articles */
+.articles-box h2 {
+    font-size: 20px;
+    margin: 15px;
+    color: #1a75ff; /* Bleu primaire du thÃ¨me principal */
+}
+
+/* Bouton de rÃ©servation */
+.btn {
+    display: inline-block;
+    background-color: #1a75ff; /* Bleu primaire du thÃ¨me principal */
+    color: white;
+    padding: 10px 20px;
+    margin: 15px 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn:hover {
+    background-color: #FFCC00; /* Jaune d'accentuation au survol */
+    color: #333;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Footer */
+.footer-container {
+    background-color: #0d47a1; /* Bleu foncÃ© pour le footer comme dans le thÃ¨me principal */
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.reseau {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.reseau img {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+    background-color: white;
+    padding: 5px;
+}
+
+.reseau img:hover {
+    transform: scale(1.2);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #FFCC00; /* Jaune d'accentuation comme dans le thÃ¨me principal */
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: bold;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+    }
+    
+    .logo-container {
+        margin-bottom: 15px;
+    }
+    
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .articles-cotainer {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}

@@ -1,0 +1,643 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de Stage - BTS SIO</title>
+    <!-- Fonts du Portfolio -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Fira+Code:wght@300;400;600&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="rapport_stage.css">
+    <style>
+        /* Écran de chargement - Style Éditorial Premium */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #F7F8FA;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        #loading-screen.fade-out {
+            opacity: 0;
+            transform: scale(1.02);
+            pointer-events: none;
+        }
+
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .loader-ring {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 3px solid #EEF1F6;
+            border-top-color: #0D9488;
+            animation: loader-spin 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .loader-brand {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.5rem;
+            color: #1B2A3D;
+            letter-spacing: -0.01em;
+            opacity: 0;
+            animation: loader-fade-in 0.6s ease 0.2s forwards;
+        }
+
+        .loader-subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            color: #8B99A8;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+            opacity: 0;
+            animation: loader-fade-in 0.6s ease 0.4s forwards;
+        }
+
+        .loader-dots {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .loader-dots span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0D9488;
+            animation: loader-bounce 1.2s ease-in-out infinite;
+        }
+
+        .loader-dots span:nth-child(2) { animation-delay: 0.15s; }
+        .loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes loader-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes loader-fade-in {
+            to { opacity: 1; }
+        }
+
+        @keyframes loader-bounce {
+            0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+            40% { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="ambient-glow glow-1"></div>
+    <!-- Écran de chargement -->
+    <div id="loading-screen">
+        <div class="loader-container">
+            <div class="loader-ring"></div>
+            <div class="loader-brand">Rapport de Stage</div>
+            <div class="loader-subtitle">BTS SIO — 2e année</div>
+            <div class="loader-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barre de progression de lecture -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Panneaux latéraux droite - Style marque-pages -->
+    <aside class="bookmarks-container">
+        <!-- Menu sélection du rapport -->
+        <div class="bookmark-panel" id="yearPanel">
+            <button class="bookmark-tab" id="yearToggle" aria-label="Ouvrir le menu de sélection">
+                <span class="tab-icon">📄</span>
+                <span class="tab-label">Rapports</span>
+            </button>
+            <div class="bookmark-content">
+                <h3>📚 Rapports de Stage</h3>
+                <nav class="year-selector">
+                    <a href="rapport_stage_1a.html" class="year-link" data-year="1">
+                        <span class="year-icon">1️⃣</span>
+                        <span class="year-text">1ère année</span>
+                    </a>
+                    <a href="rapport_stage.html" class="year-link active" data-year="2">
+                        <span class="year-icon">2️⃣</span>
+                        <span class="year-text">2e année</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Panneau de personnalisation -->
+        <div class="bookmark-panel" id="customPanel">
+            <button class="bookmark-tab" id="panelToggle" aria-label="Ouvrir les options de personnalisation">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-label">Personnalisation</span>
+            </button>
+            <div class="bookmark-content">
+                <h3>🎨 Personnalisation</h3>
+                
+                <!-- Sélecteur de thème -->
+                <div class="control-group">
+                    <label for="themeSelector">Thème :</label>
+                    <select id="themeSelector">
+                        <option value="light">Clair</option>
+                        <option value="dark">Sombre</option>
+                        <option value="academic">Scolaire</option>
+                    </select>
+                </div>
+
+                <!-- Sélecteur de police -->
+                <div class="control-group">
+                    <label for="fontSelector">Police :</label>
+                    <select id="fontSelector">
+                        <option value="DM Sans" selected>DM Sans (défaut)</option>
+                        <option value="Inter">Inter</option>
+                        <option value="Poppins">Poppins</option>
+                        <option value="Lora">Lora (serif)</option>
+                        <option value="Georgia">Georgia (serif)</option>
+                    </select>
+                </div>
+
+                <!-- Réinitialiser -->
+                <div class="control-group">
+                    <button id="resetStyles" class="control-btn secondary">↺ Réinitialiser</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- En-tête -->
+    <header class="main-header">
+        <a href="../index.php?page=experience" class="back-portfolio" aria-label="Retour aux expériences">
+            <span class="back-icon">←</span>
+            <span class="back-text">Portfolio</span>
+        </a>
+        <div class="container">
+            <h1>Rapport de Stage</h1>
+            <p class="subtitle">BTS Services Informatiques aux Organisations</p>
+            <p class="student-info">Swann PHIBEL - Session 2025/2026</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#intro" class="nav-link">Introduction</a></li>
+                <li><a href="#entreprise" class="nav-link">Entreprise</a></li>
+                <li><a href="#missions" class="nav-link">Missions</a></li>
+                <li><a href="#technologies" class="nav-link">Technologies</a></li>
+                <li><a href="#bilan" class="nav-link">Bilan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="main-content" id="mainContent">
+        <div class="container">
+            <!-- Page de garde -->
+            <section class="cover-page fade-in" id="cover">
+                <div class="cover-content">
+                    <div class="logo-placeholder">🎓</div>
+                    <h2>Rapport de Stage - 2e année</h2>
+                    <h3>BTS Services Informatiques aux Organisations</h3>
+                    <p class="cover-subtitle">Option SLAM - Solutions Logicielles et Applications Métiers</p>
+                    <hr class="decorative-line">
+                    <p class="cover-details">
+                        <strong>Étudiant :</strong> 
+                        
+                        Swann PHIBEL<br>
+                        <strong>Entreprise :</strong> HELIUM Technologies<br>
+                        <strong>Période :</strong> Du 08/12/2025 au 16/01/2026<br>
+                        <strong>Tuteur :</strong> Mr Thierry MARTINE<br>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Sommaire -->
+            <section class="table-of-contents fade-in" id="sommaire">
+                <h2>📑 Sommaire</h2>
+                <nav aria-label="Sommaire du rapport">
+                    <ol class="toc-list">
+                        <li><a href="#intro">Introduction</a></li>
+                        <li><a href="#entreprise">Présentation de l'entreprise</a></li>
+                        <li><a href="#contexte">Contexte et objectifs du stage</a></li>
+                        <li><a href="#missions">Missions réalisées</a></li>
+                        <li><a href="#difficultes">Difficultés rencontrées</a></li>
+                        <li><a href="#technologies">Technologies utilisées</a></li>
+                        <li><a href="#bilan">Bilan personnel</a></li>
+                        <li><a href="#conclusion">Conclusion</a></li>
+                    </ol>
+                </nav>
+            </section>
+
+            <!-- Introduction -->
+            <article class="content-section fade-in" id="intro">
+                <h2>💡 Introduction</h2>
+                <div class="slide-content">
+                    <div class="icon-large">🎯</div>
+                    <h3>Stage BTS SIO - Option SLAM</h3>
+                    <div class="key-points">
+                        <div class="point-card">
+                            <span class="point-icon">🏢</span>
+                            <h4>Entreprise</h4>
+                            <p>HELIUM Technologies</p>
+                        </div>
+                        <div class="point-card">
+                            <span class="point-icon">📅</span>
+                            <h4>Période</h4>
+                            <p>08/12/2025 - 16/01/2026</p>
+                        </div>
+                        <div class="point-card">
+                            <span class="point-icon">⏱️</span>
+                            <h4>Durée</h4>
+                            <p>6 semaines</p>
+                        </div>
+                        <div class="point-card">
+                            <span class="point-icon">🎓</span>
+                            <h4>Objectif</h4>
+                            <p>Mise en pratique des compétences</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Présentation de l'entreprise -->
+            <article class="content-section fade-in" id="entreprise">
+                <h2>🏢 HELIUM Technologies</h2>
+                
+                <div class="slide-content">
+                    <h3>Spécialiste IT aux Antilles-Guyane</h3>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🌎</div>
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Implantations</div>
+                            <p class="stat-detail">Guadeloupe, Martinique, Guyane, Saint-Martin, France</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💼</div>
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Métiers</div>
+                            <p class="stat-detail">Conseil, Intégration, Infogérance, Ingénierie</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🤝</div>
+                            <div class="stat-value">+</div>
+                            <div class="stat-label">Collaboration</div>
+                            <p class="stat-detail">Valeur fondamentale</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 40px;">🎯 Les 4 Métiers</h3>
+                    <div class="mission-cards">
+                        <div class="card">
+                            <div class="card-icon">📊</div>
+                            <h4>Conseil & Transformation</h4>
+                            <p>Amélioration des performances économiques</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon">💻</div>
+                            <h4>Intégration Systèmes</h4>
+                            <p>Développement de projets IT</p>
+                        </div>
+
+                    <div class="card">
+                        <div class="card-icon">🔧</div>
+                        <h4>Infogérance (Outsourcing)</h4>
+                        <p>
+                            Gestion et amélioration des systèmes d'information existants, dans leur totalité ou partiellement, 
+                            ainsi que les processus métiers des clients. Services couvrant la maintenance des applications, 
+                            la gestion et la transformation des infrastructures (réseaux et sécurité, centres de données et 
+                            postes de travail), ainsi que les processus métier.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🛠️</div>
+                        <h4>Services Informatiques de Proximité</h4>
+                        <p>
+                            Accompagnement et savoir-faire informatiques proposés au sein même de l'entreprise.
+                        </p>
+                    </div>
+                </div>
+
+                <h3>2.3 Objectifs et valeurs</h3>
+                <p>
+                    HELIUM Technologies a pour ambition de s'imposer comme un acteur majeur, différent et compétitif dans les 
+                    métiers du conseil et des services informatiques. La société entend conjuguer le caractère global que lui 
+                    confère sa taille à la culture entrepreneuriale, proche des clients, par laquelle elle peut mieux les écouter 
+                    et répondre plus finement à leurs besoins en évolution constante.
+                </p>
+                <p>
+                    Fort d'une longue expérience et d'une connaissance approfondie des entreprises, des technologies et de la 
+                    transformation, HELIUM Technologies met un point d'honneur à satisfaire le mieux possible ses clients.
+                </p>
+                <p>
+                    La <strong>Collaboration</strong>, définie comme l'acte de travailler ensemble dans un esprit de coopération 
+                    et d'échange afin d'atteindre un objectif partagé, est vécue chaque jour et fait partie de l'ADN culturel 
+                    de l'entreprise.
+                </p>
+
+                <h3>2.4 Alliances stratégiques</h3>
+                <p>
+                    HELIUM Technologies s'allie avec les meilleurs constructeurs technologiques et éditeurs de progiciels pour 
+                    élaborer les solutions les plus adaptées face aux évolutions techniques des produits et ainsi répondre au 
+                    mieux aux problématiques de ses clients.
+                </p>
+                <p>
+                    L'expertise de la société sur les technologies de ses partenaires permet, en amont de toute proposition, 
+                    un choix pertinent de la solution pour le client. Dès la genèse du déploiement de la solution, ces alliances 
+                    garantissent une réactivité immédiate du partenaire choisi.
+                </p>
+            </article>
+
+            <!-- Contexte et objectifs -->
+            <article class="content-section fade-in" id="contexte">
+                <h2>3. Contexte et objectifs du stage</h2>
+                
+                <h3>3.1 Contexte du stage</h3>
+                <p>
+                    Mon stage s'est inscrit dans le cadre de l'amélioration des outils de gestion interne 
+                    d'HELIUM Technologies. L'entreprise avait identifié deux besoins prioritaires : 
+                    la création d'une interface de gestion de contacts permettant le traitement de masse 
+                    des données clients et prospects, ainsi que l'optimisation de son interface Dolibarr, 
+                    l'ERP/CRM open source utilisé pour la gestion commerciale et administrative.
+                </p>
+                <p>
+                    J'ai été intégré à l'équipe de développement interne pour mener à bien ces projets 
+                    sous la supervision de mon tuteur, Mr Thierry MARTINE. Ces missions représentaient 
+                    un enjeu important pour l'efficacité opérationnelle de l'entreprise.
+                </p>
+
+                <h3>3.2 Objectifs du stage</h3>
+                <p>Les objectifs fixés pour ce stage étaient les suivants :</p>
+                <ul>
+                    <li>Développer une interface complète de gestion de contacts avec traitement de masse</li>
+                    <li>Implémenter des fonctionnalités avancées (tri, filtrage, actions groupées, modification en ligne)</li>
+                    <li>Personnaliser et améliorer l'interface Dolibarr existante de l'entreprise</li>
+                    <li>Optimiser la gestion des factures et créances dans Dolibarr</li>
+                    <li>Maîtriser le développement web full-stack (HTML, CSS, JavaScript, PHP, MySQL)</li>
+                    <li>Travailler avec des plateformes professionnelles comme Dolibarr</li>
+                    <li>Acquérir de l'autonomie dans la résolution de problèmes techniques</li>
+                </ul>
+            </article>
+
+            <!-- Missions réalisées -->
+            <article class="content-section fade-in" id="missions">
+                <h2>4. Missions réalisées</h2>
+                <p>
+                    Durant mon stage chez HELIUM Technologies, j'ai été intégré à l'équipe de développement et ai 
+                    été chargé de deux missions principales visant à améliorer les outils de gestion interne de l'entreprise.
+                </p>
+
+                <div class="mission-cards">
+                    <div class="card">
+                        <div class="card-icon">👥</div>
+                        <h3>Mission 1 : Interface de gestion de contacts pour traitement de masse</h3>
+                        <p>
+                            J'ai été chargé de créer une interface complète de gestion de contacts de l'entreprise permettant 
+                            le traitement de masse à partir d'une base de données. Cette application web devait permettre aux 
+                            équipes de gérer efficacement de grands volumes de contacts clients et prospects.
+                        </p>
+                        <h4>Fonctionnalités développées :</h4>
+                        <ul>
+                            <li><strong>Architecture de la base de données :</strong> Ajout de colonnes "statut" (boolean) et "action" pour gérer l'état des contacts</li>
+                            <li><strong>Interface tableau dynamique :</strong> Affichage des contacts avec tri, filtrage et recherche avancée, mise à jour en temps réel</li>
+                            <li><strong>Gestion des statuts :</strong> Système d'activation/désactivation des contacts (actif/inactif) avec boutons d'action individuels</li>
+                            <li><strong>Actions groupées :</strong> Sélection multiple avec checkboxes et ajout de 2 boutons en haut du tableau pour activer/désactiver tous les éléments en masse</li>
+                            <li><strong>Module de modification :</strong> Édition des données en ligne avec persistance visuelle (couleurs) et validation</li>
+                        </ul>
+                        <h4>Technologies utilisées :</h4>
+                        <p>
+                            HTML5, CSS3, JavaScript, PHP, MySQL
+                        </p>
+                        <span class="card-tag">Semaines 1-2</span>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🔧</div>
+                        <h3>Mission 2 : Amélioration de l'interface Dolibarr</h3>
+                        <p>
+                            Suite à la première mission, j'ai été chargé d'apporter des améliorations sur l'interface 
+                            Dolibarr de l'entreprise, l'ERP/CRM open source utilisé pour la gestion commerciale et administrative.
+                        </p>
+                        <h4>Améliorations apportées :</h4>
+                        <ul>
+                            <li><strong>Personnalisation de l'affichage :</strong> Ajout d'un menu déroulant avec cases à cocher pour sélectionner les colonnes du tableau à afficher</li>
+                            <li><strong>Personnalisation visuelle :</strong> Changement de couleur du bouton "REGLER ET CLASSER PAYEE" selon le reste à payer</li>
+                            <li><strong>Gestion des factures :</strong> 
+                                <ul>
+                                    <li>Vérification du calcul au montant des créances à partir des données validées</li>
+                                    <li>Gestion intelligente : si le reste à payer = 0, affichage d'un seul bouton "Reçu et classé payée"</li>
+                                    <li>Filtrage sur la liste précédente selon la catégorie choisie</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <h4>Technologies utilisées :</h4>
+                        <p>
+                            HTML5, CSS3, JavaScript, PHP, Dolibarr
+                        </p>
+                        <span class="card-tag">Semaines 3-6</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Difficultés rencontrées -->
+            <article class="content-section fade-in" id="difficultes">
+                <h2>5. Difficultés rencontrées</h2>
+                
+                <h3>5.1 Défis techniques</h3> 
+                <p>
+                    La principale difficulté rencontrée a été l'apprentissage du JavaScript, un langage que 
+                    je découvrais pour la première fois. La compréhension des concepts de programmation du javascript 
+                    a nécessité un investissement personnel important en dehors des heures de stage.
+                </p>
+                <p>
+                    De plus, la prise en main de la base de code existante, notamment dans Dolibarr, a 
+                    représenté un défi supplémentaire. Il a fallu comprendre l'architecture globale, les 
+                    conventions de nommage, et les patterns utilisés avant de pouvoir contribuer efficacement.
+                </p>
+                <p>
+                    L'implémentation de certaines fonctionnalités complexes, notamment la gestion des actions 
+                    groupées et la mise à jour dynamique de l'interface, a nécessité des recherches approfondies 
+                    et plusieurs itérations avant d'atteindre le résultat attendu.
+                </p>
+
+                <h3>5.2 Solutions apportées</h3>
+                <p>
+                    Pour surmonter ces difficultés, j'ai adopté une approche méthodique et proactive. 
+                    J'ai débuté des certifications en JavaScript sur OpenClassrooms pour acquérir des 
+                    bases solides sur le langage. En parallèle, j'ai effectué de nombreuses recherches 
+                    sur des documentations en ligne pour approfondir des 
+                    concepts spécifiques et résoudre les problèmes techniques rencontrés.
+                </p>
+                <p>
+                    L'étude du code source existant m'a également permis de comprendre les bonnes pratiques 
+                    et l'architecture du projet. La documentation existante de Dolibarr m'a aussi été 
+                    précieuse pour maîtriser cette plateforme.
+                </p>
+            </article>
+
+            <!-- Technologies utilisées -->
+            <article class="content-section fade-in" id="technologies">
+                <h2>6. Technologies utilisées</h2>
+                <p>
+                    Le projet m'a permis de travailler avec un stack technologique moderne et professionnel. 
+                    Voici les principales technologies et outils utilisés :
+                </p>
+
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>Front-End</h4>
+                        <ul>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>Back-End</h4>
+                        <ul>
+                            <li>PHP</li>
+                            <li>MySQL</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>Outils</h4>
+                        <ul>
+                            <li>Eclipse</li>
+                            <li>phpMyAdmin</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>Plateforme</h4>
+                        <ul>
+                            <li>Dolibarr ERP/CRM</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bilan personnel -->
+            <article class="content-section fade-in" id="bilan">
+                <h2>7. Bilan personnel</h2>
+                
+                <h3>7.1 Compétences acquises</h3>
+                <p>
+                    Ce stage m'a permis de développer significativement mes compétences techniques et 
+                    professionnelles. J'ai notamment renforcé ma maîtrise des langages web (HTML, CSS, JavaScript, 
+                    PHP) dans un contexte professionnel exigeant.
+                </p>
+                <p>
+                    J'ai développé mon autonomie dans la résolution de problèmes techniques et appris à 
+                    travailler sur des projets concrets avec des contraintes réelles. La manipulation de 
+                    bases de données MySQL et l'intégration dans une plateforme existante comme Dolibarr 
+                    m'ont apporté une expérience précieuse.
+                </p>
+
+                <h3>7.2 Apport professionnel</h3>
+                <p>
+                    L'intégration dans une équipe de développement m'a permis de comprendre les enjeux de la 
+                    collaboration en environnement agile. Les daily meetings, les sprints, et les rétrospectives 
+                    ont été des expériences formatrices pour ma future carrière.
+                </p>
+                <p>
+                    Le contact avec des développeurs expérimentés m'a apporté une vision concrète des bonnes 
+                    pratiques et des standards de qualité attendus dans le secteur du développement web.
+                </p>
+
+                <div class="highlight-box">
+                    <h4>💡 Points forts du stage</h4>
+                    <ul>
+                        <li>Encadrement de qualité et équipe bienveillante</li>
+                        <li>Missions variées et progressives en difficulté</li>
+                        <li>Technologies modernes et stack professionnel</li>
+                        <li>Autonomie progressive avec support constant</li>
+                        <li>Participation à toutes les phases du projet</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Conclusion -->
+            <article class="content-section fade-in" id="conclusion">
+                <h2>8. Conclusion</h2>
+                <p>
+                    Ce stage de six semaines au sein de TechSolutions a été une expérience extrêmement 
+                    enrichissante, tant sur le plan technique que professionnel. Il m'a permis de confronter 
+                    mes connaissances théoriques à la réalité du terrain et de découvrir les exigences du 
+                    métier de développeur web.
+                </p>
+                <p>
+                    Les missions confiées, progressives et variées, m'ont permis de développer mon autonomie 
+                    tout en bénéficiant d'un encadrement de qualité. L'immersion dans une équipe agile m'a 
+                    donné une vision concrète des méthodes de travail collaboratives et de la rigueur nécessaire 
+                    dans le développement logiciel.
+                </p>
+                <p>
+                    Cette expérience confirme mon orientation professionnelle vers le développement web et 
+                    renforce ma motivation à poursuivre dans cette voie. Les compétences acquises durant ce 
+                    stage constituent une base solide pour mon projet professionnel futur.
+                </p>
+                <p>
+                    Je tiens à remercier l'ensemble de l'équipe TechSolutions, et particulièrement mon tuteur 
+                    Mr Thierry MARTINE, pour leur accueil, leur patience et la qualité de l'encadrement dont j'ai 
+                    bénéficié.
+                </p>
+            </article>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>Rapport de Stage BTS SIO - Session 2025/2026</p>
+            <p>Swann PHIBEL - HELIUM Technologies</p>
+            <p class="footer-note">Document réalisé avec HTML, CSS et JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- MVC Architecture -->
+    <script src="models/PreferencesModel.js"></script>
+    <script src="views/AnimationView.js"></script>
+    <script src="views/GalleryView.js"></script>
+    <script src="views/UIComponentsView.js"></script>
+    <script src="controllers/ThemeController.js"></script>
+    <script src="controllers/NavigationController.js"></script>
+    <script src="controllers/AppController.js"></script>
+    <script>
+        // Gestion de l'écran de chargement
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            
+            // Après 3 secondes, masquer l'écran de chargement
+            setTimeout(function() {
+                loadingScreen.classList.add('fade-out');
+                
+                // Supprimer l'élément du DOM après la transition
+                setTimeout(function() {
+                    loadingScreen.remove();
+                }, 500);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

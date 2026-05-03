@@ -1,0 +1,243 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat Alternates', sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Barre de navigation */
+.navbar {
+    background-color: #1a75ff; /* Bleu primaire */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    transition: transform 0.3s ease;
+    
+}
+
+.logo:hover {
+    transform: rotate(15deg);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    position: relative;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+}
+
+/* Effet de surlignement jaune sur hover */
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #FFCC00; /* Jaune pour l'effet de surlignement */
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #FFCC00;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+.admin-icon a {
+    color: white;
+    font-size: 1.2rem;
+    margin-left: 10px;
+    transition: color 0.3s;
+}
+
+.admin-icon a:hover {
+    color: #ffd700; /* couleur dorÃ©e au survol */
+}
+
+/* Section Hero */
+.hero {
+    background: linear-gradient(135deg, #0066cc, #1a75ff);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    margin-bottom: 40px;
+    min-height: 200px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Conteneur des articles */
+.articles-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Style des box d'articles */
+.articles-box {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+}
+
+.articles-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.2);
+    border-color: #FFCC00;
+}
+
+/* Images des articles */
+.articles-box img {
+    width: 100%;
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid #1a75ff;
+}
+
+/* Titre des articles */
+.articles-box h2 {
+    font-size: 20px;
+    margin: 15px;
+    color: #1a75ff;
+}
+
+/* Bouton de rÃ©servation */
+.btn {
+    display: inline-block;
+    background-color: #1a75ff;
+    color: white;
+    padding: 10px 20px;
+    margin: 15px 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn:hover {
+    background-color: #FFCC00;
+    color: #333;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.reseau {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.reseau img {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+    background-color: white;
+    padding: 5px;
+}
+
+.reseau img:hover {
+    transform: scale(1.2);
+}
+.footer-container {
+    background-color: #1a75ff;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 50px;
+    border-top: 5px solid #FFCC00;
+}
+
+.footer-container p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.reseau {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.reseau a {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.reseau a:hover {
+    transform: scale(1.1);
+}
+
+.reseau img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #FFCC00;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: bold;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+}

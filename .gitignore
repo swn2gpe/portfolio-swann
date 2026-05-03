@@ -1,0 +1,5 @@
+config/database.php
+projet voyage/projet voyage/db_config.php
+*.env
+.env
+.claude/

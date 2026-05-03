@@ -1,0 +1,685 @@
+﻿/* Chatbot Eve - Earth Voyage Theme */
+
+/* Variables â€” Charte graphique Earth Voyage */
+:root {
+    --eve-primary: #0984e3;
+    --eve-primary-dark: #0066cc;
+    --eve-secondary: #1a75ff;
+    --eve-accent: #f39c12;
+    --eve-gold: #FFCC00;
+    --eve-gradient: linear-gradient(135deg, #0066cc, #1a75ff, #0984e3);
+    --eve-gradient-hot: linear-gradient(135deg, #0984e3, #f39c12);
+    --eve-bg: #0a1628;
+    --eve-surface: rgba(255, 255, 255, 0.04);
+    --eve-border: rgba(255, 255, 255, 0.08);
+    --eve-text: #f1f5f9;
+    --eve-text-muted: rgba(255, 255, 255, 0.45);
+    --eve-radius: 20px;
+    --eve-font: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== Launcher Container ===== */
+.eve-launcher {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease 0.3s;
+}
+
+/* Show launcher only after loader is hidden */
+.loader-overlay.hidden ~ .eve-launcher,
+body:not(:has(.loader-overlay)) .eve-launcher,
+.eve-launcher.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ===== Greeting Bubble ===== */
+.eve-greeting {
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-family: var(--eve-font);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.9);
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin-top: 10px;
+    order: 2;
+}
+
+.eve-greeting.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.eve-greeting p { margin: 0; }
+
+.eve-greeting-close {
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.eve-greeting-close:hover { color: var(--eve-accent); }
+
+.show-chatbot .eve-greeting { display: none !important; }
+
+/* ===== Floating Button ===== */
+.chatbot-toggler {
+    position: relative;
+    outline: none;
+    border: none;
+    width: 68px;
+    height: 68px;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+}
+
+.chatbot-toggler::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #1a75ff, #0984e3, #f39c12, #FFCC00, #0984e3, #1a75ff);
+    animation: rotate-border 4s linear infinite;
+    z-index: -1;
+    opacity: 0.85;
+}
+
+.chatbot-toggler::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #111111;
+    z-index: -1;
+}
+
+@keyframes rotate-border {
+    to { transform: rotate(360deg); }
+}
+
+.chatbot-toggler:hover {
+    transform: scale(1.1);
+}
+
+.chatbot-toggler:hover::before {
+    opacity: 1;
+    filter: brightness(1.2);
+}
+
+/* Inner spans */
+.chatbot-toggler .toggler-open,
+.chatbot-toggler .toggler-close {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chatbot-toggler .toggler-close {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+.chatbot-toggler .toggler-close i {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.show-chatbot .chatbot-toggler .toggler-open {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+.show-chatbot .chatbot-toggler .toggler-close {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+}
+
+.show-chatbot .chatbot-toggler::before {
+    animation: none;
+    background: linear-gradient(135deg, #333, #555);
+}
+
+/* Eve Avatar Button */
+.eve-avatar-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111111;
+    box-shadow: none;
+}
+
+.eve-avatar-btn i {
+    font-size: 1.6rem;
+    color: white;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Notification badge */
+.eve-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--eve-accent);
+    border-radius: 50%;
+    border: 2.5px solid #111111;
+    animation: badge-pulse 2s ease-in-out infinite;
+    z-index: 5;
+}
+
+.show-chatbot .eve-badge { display: none; }
+
+@keyframes badge-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== Chatbot Window ===== */
+.chatbot {
+    position: fixed;
+    right: 20px;
+    bottom: 104px;
+    width: 400px;
+    max-height: 600px;
+    font-family: var(--eve-font);
+    background: var(--eve-bg);
+    border: 1px solid var(--eve-border);
+    border-radius: var(--eve-radius);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.88) translateY(20px);
+    transform-origin: bottom right;
+    box-shadow: 
+        0 32px 64px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(26, 117, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+}
+
+.show-chatbot .chatbot {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+}
+
+/* ===== Header ===== */
+.chatbot header {
+    padding: 16px 18px;
+    background: linear-gradient(180deg, rgba(9, 132, 227, 0.15) 0%, transparent 100%);
+    border-bottom: 1px solid var(--eve-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.eve-header-avatar {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: visible;
+    background: var(--eve-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(9, 132, 227, 0.3);
+}
+
+.eve-header-avatar img,
+.eve-header-avatar i {
+    font-size: 1.2rem;
+    color: white;
+    border-radius: 50%;
+}
+
+.online-indicator {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 2.5px solid var(--eve-bg);
+    animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.9); }
+}
+
+.header-text h2 {
+    color: var(--eve-text);
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eve-ai-tag {
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, var(--eve-accent), var(--eve-gold));
+    color: #1a1a2e;
+    padding: 2px 7px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.status-text {
+    font-size: 0.7rem;
+    color: var(--eve-text-muted);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.header-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.chatbot header .close-btn {
+    color: var(--eve-text-muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.25s;
+    background: var(--eve-surface);
+    border: 1px solid var(--eve-border);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.chatbot header .close-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f87171;
+}
+
+/* ===== Quick Suggestions ===== */
+.quick-suggestions {
+    padding: 14px 18px 12px;
+    border-bottom: 1px solid var(--eve-border);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.suggestions-label {
+    font-size: 0.68rem;
+    color: var(--eve-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.suggestions-label i {
+    color: var(--eve-accent);
+    font-size: 0.72rem;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.quick-suggestions button {
+    background: var(--eve-surface);
+    border: 1px solid var(--eve-border);
+    color: rgba(255, 255, 255, 0.65);
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: var(--eve-font);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-align: left;
+}
+
+.quick-suggestions button i {
+    font-size: 0.78rem;
+    color: var(--eve-accent);
+    flex-shrink: 0;
+}
+
+.quick-suggestions button:hover {
+    background: rgba(9, 132, 227, 0.15);
+    border-color: rgba(9, 132, 227, 0.3);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(9, 132, 227, 0.15);
+}
+
+/* ===== Chatbox Area ===== */
+.chatbot .chatbox {
+    overflow-y: auto;
+    height: 300px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+    list-style: none;
+    margin: 0;
+}
+
+.chatbot .chatbox::-webkit-scrollbar { width: 4px; }
+.chatbot .chatbox::-webkit-scrollbar-track { background: transparent; }
+.chatbot .chatbox::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+/* ===== Messages ===== */
+.chatbox .chat {
+    display: flex;
+    list-style: none;
+    align-items: flex-start;
+    animation: msg-in 0.3s ease-out;
+}
+
+@keyframes msg-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chatbox .outgoing { justify-content: flex-end; }
+.chatbox .incoming { justify-content: flex-start; }
+
+/* Message Avatar */
+.chatbox .msg-avatar,
+.chatbox .bot-avatar {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    flex-shrink: 0;
+    background: var(--eve-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(9, 132, 227, 0.25);
+}
+
+.chatbox .msg-avatar img,
+.chatbox .msg-avatar i {
+    font-size: 0.85rem;
+    color: white;
+}
+
+.chatbox .bot-avatar i {
+    font-size: 0.75rem;
+    color: white;
+}
+
+/* Message Content */
+.msg-content { max-width: 80%; }
+
+/* Message Bubbles */
+.chatbox .chat p {
+    white-space: pre-wrap;
+    padding: 11px 15px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    word-wrap: break-word;
+    margin: 0;
+}
+
+.chatbox .outgoing p {
+    background: var(--eve-gradient);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 12px rgba(9, 132, 227, 0.25);
+}
+
+.chatbox .incoming p {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--eve-border);
+    border-bottom-left-radius: 4px;
+}
+
+.chatbox .incoming p a {
+    color: var(--eve-accent) !important;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.chatbox .incoming p a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Typing indicator */
+.typing-indicator {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 14px 18px !important;
+}
+
+.typing-dot {
+    width: 7px;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    animation: typing-bounce 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+    30% { transform: translateY(-7px); opacity: 1; }
+}
+
+/* ===== Timestamp ===== */
+.chat-time {
+    font-size: 0.62rem;
+    color: rgba(255, 255, 255, 0.25);
+    margin-top: 4px;
+    padding: 0 4px;
+    font-weight: 400;
+}
+
+.outgoing .chat-time { text-align: right; }
+.incoming .chat-time { text-align: left; }
+
+/* ===== Input Area ===== */
+.chatbot .chat-input {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid var(--eve-border);
+}
+
+.chat-input textarea {
+    height: 42px;
+    width: 100%;
+    border: 1px solid var(--eve-border);
+    outline: none;
+    resize: none;
+    max-height: 96px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    font-family: var(--eve-font);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    color: #fff;
+    transition: all 0.2s;
+}
+
+.chat-input textarea::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.chat-input textarea:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(9, 132, 227, 0.4);
+    box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.08);
+}
+
+.chat-input span#send-btn,
+.chat-input span {
+    color: rgba(255, 255, 255, 0.3);
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    visibility: visible;
+    margin-bottom: 0;
+}
+
+.chat-input textarea:valid ~ span {
+    color: white;
+    background: var(--eve-gradient);
+    box-shadow: 0 4px 12px rgba(9, 132, 227, 0.35);
+}
+
+.chat-input span:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Footer ===== */
+.chat-footer {
+    text-align: center;
+    padding: 8px 18px;
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.18);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    font-family: var(--eve-font);
+}
+
+.chat-footer b {
+    color: rgba(255, 255, 255, 0.28);
+    font-weight: 600;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 490px) {
+    .eve-launcher {
+        right: 14px;
+        bottom: 14px;
+    }
+    
+    .chatbot-toggler {
+        width: 58px;
+        height: 58px;
+    }
+    
+    .eve-avatar-btn {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .eve-greeting { display: none !important; }
+    
+    .chatbot {
+        right: 0;
+        bottom: 0;
+        top: 0;
+        max-height: 100%;
+        border-radius: 0;
+        width: 100%;
+    }
+    
+    .chatbot .chatbox {
+        height: calc(100vh - 280px);
+    }
+    
+    .suggestions-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 360px) {
+    .suggestions-grid {
+        grid-template-columns: 1fr;
+    }
+}
