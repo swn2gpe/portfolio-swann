@@ -9,9 +9,10 @@ $dbname = "gestionservice";
 $configPath = __DIR__ . '/../config/database.php';
 if (file_exists($configPath)) {
     $dbConfig = require $configPath;
-    $host = $dbConfig['host'] ?? $host;
-    $user = $dbConfig['username'] ?? $user;
+    $host     = $dbConfig['host']     ?? $host;
+    $user     = $dbConfig['username'] ?? $user;
     $password = $dbConfig['password'] ?? $password;
+    $dbname   = $dbConfig['database'] ?? $dbname;
 }
 
 $conn = mysqli_connect($host, $user, $password, $dbname);

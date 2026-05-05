@@ -180,24 +180,4 @@
         </div>
     </section>
 
-    <!-- Stats récapitulatives -->
-    <section class="section-padding">
-        <div class="certif-stats-row">
-            <div class="certif-stat-box">
-                <div class="certif-stat-icon"><i class="fa-solid fa-certificate"></i></div>
-                <strong>3</strong>
-                <span>Certifications</span>
-            </div>
-            <div class="certif-stat-box">
-                <div class="certif-stat-icon"><i class="fa-solid fa-check-double"></i></div>
-                <strong>2</strong>
-                <span>Cours Terminés</span>
-            </div>
-            <div class="certif-stat-box">
-                <div class="certif-stat-icon"><i class="fa-solid fa-book-open"></i></div>
-                <strong>2</strong>
-                <span>En Cours</span>
-            </div>
-        </div>
-    </section>
 </div>

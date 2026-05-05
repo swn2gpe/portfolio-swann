@@ -160,6 +160,40 @@
                 </div>
                 <span class="thumb-label">Gestion</span>
             </div>
+            <!-- Mindforge Thumb -->
+            <div class="preview-thumb">
+                <div class="thumb-mockup" style="background: linear-gradient(180deg, #0f0c29, #1a1040);">
+                    <div class="mini-bar"><span style="font-size:0.4rem; color:#a78bfa; font-weight:700;">⚡ MINDFORGE</span></div>
+                    <div style="padding:5px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-bottom:4px;">
+                            <div style="background:rgba(167,139,250,0.15); border:1px solid rgba(167,139,250,0.2); border-radius:4px; padding:4px; text-align:center;"><div style="font-size:0.6rem;">🧠</div><div style="font-size:0.25rem; color:#a78bfa;">Flashcards</div></div>
+                            <div style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.2); border-radius:4px; padding:4px; text-align:center;"><div style="font-size:0.6rem;">🗺️</div><div style="font-size:0.25rem; color:#818cf8;">MindMaps</div></div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.04); border-radius:4px; padding:4px 5px;">
+                            <div style="height:3px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden;"><div style="height:100%; width:74%; background:linear-gradient(90deg,#a78bfa,#6366f1);"></div></div>
+                            <div style="font-size:0.25rem; color:#a78bfa; text-align:right; margin-top:2px;">74%</div>
+                        </div>
+                    </div>
+                </div>
+                <span class="thumb-label">Mindforge</span>
+            </div>
+            <!-- Tropikwaffle Thumb -->
+            <div class="preview-thumb">
+                <div class="thumb-mockup" style="background: linear-gradient(180deg, #1a0a00, #2d1200);">
+                    <div class="mini-bar"><span style="font-size:0.4rem; color:#fb923c; font-weight:700;">🧇 TROPIKWAFFLE</span></div>
+                    <div style="padding:5px;">
+                        <div style="background:linear-gradient(135deg,rgba(251,146,60,0.2),rgba(251,191,36,0.1)); border:1px solid rgba(251,146,60,0.2); border-radius:5px; padding:5px; text-align:center; margin-bottom:4px;">
+                            <div style="font-size:0.7rem;">🧇🌴</div>
+                            <div style="font-size:0.3rem; font-weight:700; color:#fb923c;">Waffles tropicaux</div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:2px;">
+                            <div style="background:rgba(255,255,255,0.04); border-radius:3px; padding:3px 5px; display:flex; justify-content:space-between; border:1px solid rgba(251,146,60,0.1);"><span style="font-size:0.25rem; color:rgba(255,255,255,0.6);">🌺 Mangue</span><span style="font-size:0.25rem; color:#fb923c;">4.50€</span></div>
+                            <div style="background:rgba(255,255,255,0.04); border-radius:3px; padding:3px 5px; display:flex; justify-content:space-between; border:1px solid rgba(251,146,60,0.1);"><span style="font-size:0.25rem; color:rgba(255,255,255,0.6);">🥥 Coco</span><span style="font-size:0.25rem; color:#fb923c;">4.00€</span></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="thumb-label">Tropikwaffle</span>
+            </div>
             <!-- Ti Kalandriyé Thumb -->
             <div class="preview-thumb">
                 <div class="thumb-mockup" style="background: #f2f2f7;">
@@ -186,7 +220,7 @@
 <!-- Stats rapides -->
 <section class="section-padding dark-box">
     <div class="stats-row">
-        <div class="stat-box"><i class="fa-solid fa-check-double"></i><strong class="counter" data-target="5">5</strong><span>Projets</span></div>
+        <div class="stat-box"><i class="fa-solid fa-check-double"></i><strong class="counter" data-target="7">7</strong><span>Projets</span></div>
         <div class="stat-box"><i class="fa-solid fa-certificate"></i><strong class="counter" data-target="5">5</strong><span>Certifications</span></div>
         <div class="stat-box"><i class="fa-solid fa-graduation-cap"></i><strong class="counter" data-target="2">2</strong><span>Années d'Études</span></div>
     </div>

@@ -26,11 +26,16 @@ class ContactModel
                 statut VARCHAR(20) NOT NULL DEFAULT 'non_lu'
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
         );
-        // Ajouter la colonne interets si la table existe déjà sans elle
-        try {
-            $this->db->exec("ALTER TABLE me_contacter ADD COLUMN IF NOT EXISTS interets JSON DEFAULT NULL");
-        } catch (\Exception $e) {
-            // Colonne déjà présente ou moteur non supporté — ignoré
+        // Ajouter les colonnes manquantes si la table existe déjà sans elles
+        foreach ([
+            "ALTER TABLE me_contacter ADD COLUMN IF NOT EXISTS prenom VARCHAR(100) NOT NULL DEFAULT '' AFTER nom",
+            "ALTER TABLE me_contacter ADD COLUMN IF NOT EXISTS interets JSON DEFAULT NULL",
+        ] as $migration) {
+            try {
+                $this->db->exec($migration);
+            } catch (\Exception $e) {
+                // Colonne déjà présente ou moteur non supporté — ignoré
+            }
         }
     }
 
